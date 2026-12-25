@@ -2,9 +2,9 @@
 /// Computes the Wilson score confidence interval for a single binomial proportion.
 /// Superior to the Wald interval near 0% or 100% conversion rates and for small samples.
 pub fn wilson_interval(
-  successes : Int,
-  trials : Int,
-  alpha? : Double = 0.05,
+  successes : Int32,
+  trials : Int32,
+  alpha~ : Double = 0.05,
 ) -> ConfidenceInterval raise AbTestError {
   validate_alpha(alpha)
   if trials <= 0 {
@@ -22,18 +22,18 @@ pub fn wilson_interval(
   let half = z * (p * (1.0 - p) / n + z2 / (4.0 * n * n)).sqrt() / denom
   let lower = if center - half < 0.0 { 0.0 } else { center - half }
   let upper = if center + half > 1.0 { 1.0 } else { center + half }
-  ConfidenceInterval::{ lower, upper, level: 1.0 - alpha }
+  ConfidenceInterval::{ lower, upper, level: 1.0 - alpha, }
 }
 
 ///|
 /// Computes the Newcombe-Wilson hybrid score confidence interval for the
 /// difference between two independent proportions `p_b - p_a`.
 pub fn newcombe_interval(
-  conversions_a : Int,
-  visitors_a : Int,
-  conversions_b : Int,
-  visitors_b : Int,
-  alpha? : Double = 0.05,
+  conversions_a : Int32,
+  visitors_a : Int32,
+  conversions_b : Int32,
+  visitors_b : Int32,
+  alpha~ : Double = 0.05,
 ) -> ConfidenceInterval raise AbTestError {
   let ci_a = wilson_interval(conversions_a, visitors_a, alpha~)
   let ci_b = wilson_interval(conversions_b, visitors_b, alpha~)
@@ -46,7 +46,7 @@ pub fn newcombe_interval(
   (p_a - ci_a.lower) * (p_a - ci_a.lower)).sqrt()
   let lower = if diff - delta_lo < -1.0 { -1.0 } else { diff - delta_lo }
   let upper = if diff + delta_hi > 1.0 { 1.0 } else { diff + delta_hi }
-  ConfidenceInterval::{ lower, upper, level: 1.0 - alpha }
+  ConfidenceInterval::{ lower, upper, level: 1.0 - alpha, }
 }
 
 ///|
@@ -55,13 +55,13 @@ pub fn newcombe_interval(
 /// When `pooled` is true (default), the test statistic uses the pooled standard
 /// error under H0 (`p_a = p_b`) while the confidence interval uses the unpooled SE.
 pub fn two_proportion_z_test(
-  conversions_a : Int,
-  visitors_a : Int,
-  conversions_b : Int,
-  visitors_b : Int,
-  alpha? : Double = 0.05,
-  alternative? : Alternative = TwoSided,
-  pooled? : Bool = true,
+  conversions_a : Int32,
+  visitors_a : Int32,
+  conversions_b : Int32,
+  visitors_b : Int32,
+  alpha~ : Double = 0.05,
+  alternative~ : Alternative = TwoSided,
+  pooled~ : Bool = true,
 ) -> ProportionTestResult raise AbTestError {
   validate_alpha(alpha)
   if visitors_a <= 0 || visitors_b <= 0 {
@@ -94,7 +94,11 @@ pub fn two_proportion_z_test(
     TwoSided => {
       let tail = if z_stat >= 0.0 { 1.0 - cdf } else { cdf }
       let p = 2.0 * tail
-      if p > 1.0 { 1.0 } else { p }
+      if p > 1.0 {
+        1.0
+      } else {
+        p
+      }
     }
     Greater => 1.0 - cdf
     Less => cdf

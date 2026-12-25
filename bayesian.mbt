@@ -15,7 +15,7 @@ fn beta_pdf(x : Double, a : Double, b : Double) -> Double raise AbTestError {
 fn simpson_integrate(
   lo : Double,
   hi : Double,
-  panels : Int,
+  panels : Int32,
   f : (Double) -> Double raise AbTestError,
 ) -> Double raise AbTestError {
   if hi <= lo {
@@ -55,13 +55,13 @@ fn beta_integration_bounds(a : Double, b : Double) -> (Double, Double) {
 ///
 /// Defaults to an uninformative Beta(1, 1) prior and 95% equal-tailed credible intervals.
 pub fn bayesian_ab_beta(
-  conversions_a : Int,
-  visitors_a : Int,
-  conversions_b : Int,
-  visitors_b : Int,
-  prior_alpha? : Double = 1.0,
-  prior_beta? : Double = 1.0,
-  credible_level? : Double = 0.95,
+  conversions_a : Int32,
+  visitors_a : Int32,
+  conversions_b : Int32,
+  visitors_b : Int32,
+  prior_alpha~ : Double = 1.0,
+  prior_beta~ : Double = 1.0,
+  credible_level~ : Double = 0.95,
 ) -> BayesianAbResult raise AbTestError {
   if !is_finite(prior_alpha) ||
     !is_finite(prior_beta) ||
@@ -92,7 +92,7 @@ pub fn bayesian_ab_beta(
   let (lo_b, hi_b) = beta_integration_bounds(ab, bb)
   let (lo_a, hi_a) = beta_integration_bounds(aa, ba)
   // P(p_B > p_A) = \int f_B(x) * F_A(x) dx
-  let prob_b_beats_a_raw = simpson_integrate(lo_b, hi_b, 400, (x) => {
+  let prob_b_beats_a_raw = simpson_integrate(lo_b, hi_b, 400, x => {
     beta_pdf(x, ab, bb) * reg_incomplete_beta(aa, ba, x)
   })
   let prob_b_beats_a = if prob_b_beats_a_raw < 0.0 {
@@ -103,14 +103,14 @@ pub fn bayesian_ab_beta(
     prob_b_beats_a_raw
   }
   // E[max(p_A - p_B, 0)] = \int f_B(x) * [mean_a * (1 - I_x(aa+1, ba)) - x * (1 - I_x(aa, ba))] dx
-  let loss_b_raw = simpson_integrate(lo_b, hi_b, 400, (x) => {
+  let loss_b_raw = simpson_integrate(lo_b, hi_b, 400, x => {
     let tail_mean = mean_a * (1.0 - reg_incomplete_beta(aa + 1.0, ba, x))
     let tail_prob = 1.0 - reg_incomplete_beta(aa, ba, x)
     let inner = tail_mean - x * tail_prob
     beta_pdf(x, ab, bb) * (if inner > 0.0 { inner } else { 0.0 })
   })
   // E[max(p_B - p_A, 0)] = \int f_A(x) * [mean_b * (1 - I_x(ab+1, bb)) - x * (1 - I_x(ab, bb))] dx
-  let loss_a_raw = simpson_integrate(lo_a, hi_a, 400, (x) => {
+  let loss_a_raw = simpson_integrate(lo_a, hi_a, 400, x => {
     let tail_mean = mean_b * (1.0 - reg_incomplete_beta(ab + 1.0, bb, x))
     let tail_prob = 1.0 - reg_incomplete_beta(ab, bb, x)
     let inner = tail_mean - x * tail_prob
@@ -135,8 +135,16 @@ pub fn bayesian_ab_beta(
     posterior_mean_a: mean_a,
     posterior_mean_b: mean_b,
     prob_b_beats_a,
-    expected_loss_choosing_b: if loss_b_raw < 0.0 { 0.0 } else { loss_b_raw },
-    expected_loss_choosing_a: if loss_a_raw < 0.0 { 0.0 } else { loss_a_raw },
+    expected_loss_choosing_b: if loss_b_raw < 0.0 {
+      0.0
+    } else {
+      loss_b_raw
+    },
+    expected_loss_choosing_a: if loss_a_raw < 0.0 {
+      0.0
+    } else {
+      loss_a_raw
+    },
     credible_interval_a: ci_a,
     credible_interval_b: ci_b,
   }

@@ -6,10 +6,10 @@
 pub fn sample_size_proportion(
   baseline_rate : Double,
   mde : Double,
-  alpha? : Double = 0.05,
-  power? : Double = 0.8,
-  ratio? : Double = 1.0,
-  relative? : Bool = false,
+  alpha~ : Double = 0.05,
+  power~ : Double = 0.8,
+  ratio~ : Double = 1.0,
+  relative~ : Bool = false,
 ) -> SampleSizeResult raise AbTestError {
   validate_alpha(alpha)
   validate_power(power)
@@ -50,9 +50,9 @@ pub fn sample_size_proportion(
 pub fn power_proportion(
   baseline_rate : Double,
   variant_rate : Double,
-  n_control : Int,
-  n_treatment : Int,
-  alpha? : Double = 0.05,
+  n_control : Int32,
+  n_treatment : Int32,
+  alpha~ : Double = 0.05,
 ) -> Double raise AbTestError {
   validate_alpha(alpha)
   if !is_finite(baseline_rate) ||
@@ -86,9 +86,9 @@ pub fn power_proportion(
 pub fn sample_size_mean(
   std_dev : Double,
   mde : Double,
-  alpha? : Double = 0.05,
-  power? : Double = 0.8,
-  ratio? : Double = 1.0,
+  alpha~ : Double = 0.05,
+  power~ : Double = 0.8,
+  ratio~ : Double = 1.0,
 ) -> SampleSizeResult raise AbTestError {
   validate_alpha(alpha)
   validate_power(power)
@@ -123,9 +123,9 @@ pub fn sample_size_mean(
 pub fn power_mean(
   std_dev : Double,
   diff : Double,
-  n_control : Int,
-  n_treatment : Int,
-  alpha? : Double = 0.05,
+  n_control : Int32,
+  n_treatment : Int32,
+  alpha~ : Double = 0.05,
 ) -> Double raise AbTestError {
   validate_alpha(alpha)
   if !is_finite(std_dev) || std_dev <= 0.0 {

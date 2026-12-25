@@ -4,7 +4,7 @@
 pub fn chi_square_gof(
   observed : Array[Double],
   expected : Array[Double],
-  alpha? : Double = 0.05,
+  alpha~ : Double = 0.05,
 ) -> ChiSquareResult raise AbTestError {
   validate_alpha(alpha)
   let k = observed.length()
@@ -14,7 +14,9 @@ pub fn chi_square_gof(
     )
   }
   if k < 2 {
-    raise InsufficientData("chi-square goodness-of-fit requires at least 2 bins")
+    raise InsufficientData(
+      "chi-square goodness-of-fit requires at least 2 bins",
+    )
   }
   let mut stat = 0.0
   for i = 0; i < k; i = i + 1 {
@@ -43,7 +45,7 @@ pub fn chi_square_gof(
 /// table, also computing Cramér's V effect size.
 pub fn chi_square_independence(
   table : Array[Array[Double]],
-  alpha? : Double = 0.05,
+  alpha~ : Double = 0.05,
 ) -> ChiSquareResult raise AbTestError {
   validate_alpha(alpha)
   let rows = table.length()
@@ -59,7 +61,9 @@ pub fn chi_square_independence(
   let mut total = 0.0
   for r = 0; r < rows; r = r + 1 {
     if table[r].length() != cols {
-      raise DimensionMismatch("all rows in contingency table must have equal length")
+      raise DimensionMismatch(
+        "all rows in contingency table must have equal length",
+      )
     }
     for c = 0; c < cols; c = c + 1 {
       let v = table[r][c]
@@ -107,9 +111,9 @@ pub fn chi_square_independence(
 /// `expected_ratios` are normalized automatically (e.g., `[0.5, 0.5]` or `[1.0, 1.0, 2.0]`).
 /// Defaults to `alpha = 0.001` following standard online experimentation practice.
 pub fn check_srm(
-  observed_counts : Array[Int],
+  observed_counts : Array[Int32],
   expected_ratios : Array[Double],
-  alpha? : Double = 0.001,
+  alpha~ : Double = 0.001,
 ) -> ChiSquareResult raise AbTestError {
   validate_alpha(alpha)
   let k = observed_counts.length()

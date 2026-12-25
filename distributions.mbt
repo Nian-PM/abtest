@@ -12,14 +12,8 @@ pub fn ln_gamma(z : Double) -> Double raise AbTestError {
     raise InvalidInput("ln_gamma requires a finite positive argument")
   }
   let coeffs : Array[Double] = [
-    0.99999999999980993,
-    676.5203681218851,
-    -1259.1392167224028,
-    771.32342877765313,
-    -176.61502916214059,
-    12.507343278686905,
-    -0.13857109526572012,
-    9.9843695780195716e-6,
+    0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+    -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6,
     1.5056327351493116e-7,
   ]
   if z < 0.5 {
@@ -234,7 +228,8 @@ pub fn normal_ppf(p : Double) -> Double raise AbTestError {
   } else if p <= p_high {
     let q = p - 0.5
     let r = q * q
-    (((((a1 * r + a2) * r + a3) * r + a4) * r + a5) * r + a6) * q /
+    (((((a1 * r + a2) * r + a3) * r + a4) * r + a5) * r + a6) *
+    q /
     (((((b1 * r + b2) * r + b3) * r + b4) * r + b5) * r + 1.0)
   } else {
     let q = (-2.0 * @math.ln(1.0 - p)).sqrt()
@@ -340,21 +335,13 @@ pub fn reg_incomplete_beta(
 
 ///|
 /// Cumulative distribution function of Beta(a, b).
-pub fn beta_cdf(
-  x : Double,
-  a : Double,
-  b : Double,
-) -> Double raise AbTestError {
+pub fn beta_cdf(x : Double, a : Double, b : Double) -> Double raise AbTestError {
   reg_incomplete_beta(a, b, x)
 }
 
 ///|
 /// Inverse CDF (quantile function) of Beta(a, b) via bracketed bisection.
-pub fn beta_ppf(
-  p : Double,
-  a : Double,
-  b : Double,
-) -> Double raise AbTestError {
+pub fn beta_ppf(p : Double, a : Double, b : Double) -> Double raise AbTestError {
   if !is_finite(p) || p <= 0.0 || p >= 1.0 {
     raise InvalidInput("beta_ppf requires p strictly in (0, 1)")
   }

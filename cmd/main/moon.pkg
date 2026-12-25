@@ -1,5 +1,5 @@
 import {
-  "nian_pm/abtest" @abtest,
+  "nian_pm/abtest",
 }
 
 pkgtype(kind: "executable")

@@ -19,7 +19,10 @@ pub fn mean(xs : Array[Double]) -> Double raise AbTestError {
 ///|
 /// Computes variance using Welford's numerically stable one-pass algorithm.
 /// Defaults to unbiased sample variance (`ddof = 1`).
-pub fn variance(xs : Array[Double], ddof? : Int = 1) -> Double raise AbTestError {
+pub fn variance(
+  xs : Array[Double],
+  ddof~ : Int32 = 1,
+) -> Double raise AbTestError {
   let n = xs.length()
   if ddof < 0 {
     raise InvalidInput("ddof must be non-negative")
@@ -44,7 +47,10 @@ pub fn variance(xs : Array[Double], ddof? : Int = 1) -> Double raise AbTestError
 
 ///|
 /// Computes standard deviation (defaults to unbiased sample std dev, `ddof = 1`).
-pub fn std_dev(xs : Array[Double], ddof? : Int = 1) -> Double raise AbTestError {
+pub fn std_dev(
+  xs : Array[Double],
+  ddof~ : Int32 = 1,
+) -> Double raise AbTestError {
   variance(xs, ddof~).sqrt()
 }
 
@@ -54,7 +60,7 @@ pub fn std_dev(xs : Array[Double], ddof? : Int = 1) -> Double raise AbTestError 
 pub fn covariance(
   xs : Array[Double],
   ys : Array[Double],
-  ddof? : Int = 1,
+  ddof~ : Int32 = 1,
 ) -> Double raise AbTestError {
   let n = xs.length()
   if n != ys.length() {
@@ -96,7 +102,9 @@ pub fn cohens_d(
   let n1 = control.length()
   let n2 = treatment.length()
   if n1 < 2 || n2 < 2 {
-    raise InsufficientData("cohens_d requires at least 2 observations per group")
+    raise InsufficientData(
+      "cohens_d requires at least 2 observations per group",
+    )
   }
   let m1 = mean(control)
   let m2 = mean(treatment)
@@ -116,12 +124,12 @@ pub fn cohens_d(
 pub fn welch_t_test_summary(
   mean_control : Double,
   std_control : Double,
-  n_control : Int,
+  n_control : Int32,
   mean_treatment : Double,
   std_treatment : Double,
-  n_treatment : Int,
-  alpha? : Double = 0.05,
-  alternative? : Alternative = TwoSided,
+  n_treatment : Int32,
+  alpha~ : Double = 0.05,
+  alternative~ : Alternative = TwoSided,
 ) -> HypothesisTestResult raise AbTestError {
   validate_alpha(alpha)
   if !is_finite(mean_control) ||
@@ -134,7 +142,9 @@ pub fn welch_t_test_summary(
     raise InvalidInput("standard deviations must be non-negative")
   }
   if n_control < 2 || n_treatment < 2 {
-    raise InsufficientData("Welch's t-test requires at least 2 samples per group")
+    raise InsufficientData(
+      "Welch's t-test requires at least 2 samples per group",
+    )
   }
   let n1 = n_control.to_double()
   let n2 = n_treatment.to_double()
@@ -155,7 +165,11 @@ pub fn welch_t_test_summary(
     TwoSided => {
       let tail = if t_stat >= 0.0 { 1.0 - cdf } else { cdf }
       let p = 2.0 * tail
-      if p > 1.0 { 1.0 } else { p }
+      if p > 1.0 {
+        1.0
+      } else {
+        p
+      }
     }
     Greater => 1.0 - cdf
     Less => cdf
@@ -185,11 +199,13 @@ pub fn welch_t_test_summary(
 pub fn welch_t_test(
   control : Array[Double],
   treatment : Array[Double],
-  alpha? : Double = 0.05,
-  alternative? : Alternative = TwoSided,
+  alpha~ : Double = 0.05,
+  alternative~ : Alternative = TwoSided,
 ) -> HypothesisTestResult raise AbTestError {
   if control.length() < 2 || treatment.length() < 2 {
-    raise InsufficientData("Welch's t-test requires at least 2 samples per group")
+    raise InsufficientData(
+      "Welch's t-test requires at least 2 samples per group",
+    )
   }
   let m1 = mean(control)
   let s1 = std_dev(control)

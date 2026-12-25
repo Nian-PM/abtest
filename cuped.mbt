@@ -8,7 +8,9 @@ pub fn cuped_theta(
     raise DimensionMismatch("pre_metric and post_metric must have equal length")
   }
   if pre_metric.length() < 2 {
-    raise InsufficientData("cuped_theta requires at least 2 paired observations")
+    raise InsufficientData(
+      "cuped_theta requires at least 2 paired observations",
+    )
   }
   let var_x = variance(pre_metric)
   if var_x <= 0.0 {
@@ -79,8 +81,8 @@ pub fn cuped_t_test(
   control_y : Array[Double],
   treatment_x : Array[Double],
   treatment_y : Array[Double],
-  alpha? : Double = 0.05,
-  alternative? : Alternative = TwoSided,
+  alpha~ : Double = 0.05,
+  alternative~ : Alternative = TwoSided,
 ) -> CupedTestResult raise AbTestError {
   let raw_test = welch_t_test(control_y, treatment_y, alpha~, alternative~)
   let adj = cuped_adjust(control_x, control_y, treatment_x, treatment_y)

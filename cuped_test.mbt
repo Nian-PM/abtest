@@ -12,7 +12,9 @@ test "cuped_t_test substantially reduces standard error when covariate correlate
   // CUPED removes almost all baseline variance (>99%) and cleanly detects +1.5
   assert_true(res.theta > 0.95 && res.theta < 1.05)
   assert_true(res.variance_reduction > 0.99)
-  assert_true(res.adjusted_test.standard_error < res.raw_test.standard_error * 0.1)
+  assert_true(
+    res.adjusted_test.standard_error < res.raw_test.standard_error * 0.1,
+  )
   assert_true(res.adjusted_test.significant)
   assert_close(res.adjusted_test.effect_size, 1.4375, 0.2)
 }

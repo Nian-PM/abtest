@@ -1,0 +1,200 @@
+// Generated file, DON'T EDIT IT
+package "nian_pm/abtest"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn bayesian_ab_beta(Int32, Int32, Int32, Int32, prior_alpha? : Double, prior_beta? : Double, credible_level? : Double) -> BayesianAbResult raise AbTestError
+
+pub fn benjamini_hochberg_adjust(Array[Double], alpha? : Double) -> MultipleTestResult raise AbTestError
+
+pub fn beta_cdf(Double, Double, Double) -> Double raise AbTestError
+
+pub fn beta_ppf(Double, Double, Double) -> Double raise AbTestError
+
+pub fn bonferroni_adjust(Array[Double], alpha? : Double) -> MultipleTestResult raise AbTestError
+
+pub fn check_srm(Array[Int32], Array[Double], alpha? : Double) -> ChiSquareResult raise AbTestError
+
+pub fn chi_square_cdf(Double, Double) -> Double raise AbTestError
+
+pub fn chi_square_gof(Array[Double], Array[Double], alpha? : Double) -> ChiSquareResult raise AbTestError
+
+pub fn chi_square_independence(Array[Array[Double]], alpha? : Double) -> ChiSquareResult raise AbTestError
+
+pub fn chi_square_sf(Double, Double) -> Double raise AbTestError
+
+pub fn cohens_d(Array[Double], Array[Double]) -> Double raise AbTestError
+
+pub fn covariance(Array[Double], Array[Double], ddof? : Int32) -> Double raise AbTestError
+
+pub fn cuped_adjust(Array[Double], Array[Double], Array[Double], Array[Double]) -> CupedAdjustment raise AbTestError
+
+pub fn cuped_t_test(Array[Double], Array[Double], Array[Double], Array[Double], alpha? : Double, alternative? : Alternative) -> CupedTestResult raise AbTestError
+
+pub fn cuped_theta(Array[Double], Array[Double]) -> Double raise AbTestError
+
+pub fn erf(Double) -> Double raise AbTestError
+
+pub fn erfc(Double) -> Double raise AbTestError
+
+pub fn holm_bonferroni_adjust(Array[Double], alpha? : Double) -> MultipleTestResult raise AbTestError
+
+pub fn ln_beta(Double, Double) -> Double raise AbTestError
+
+pub fn ln_gamma(Double) -> Double raise AbTestError
+
+pub fn mean(Array[Double]) -> Double raise AbTestError
+
+pub fn newcombe_interval(Int32, Int32, Int32, Int32, alpha? : Double) -> ConfidenceInterval raise AbTestError
+
+pub fn normal_cdf(Double) -> Double raise AbTestError
+
+pub fn normal_pdf(Double) -> Double
+
+pub fn normal_ppf(Double) -> Double raise AbTestError
+
+pub fn power_mean(Double, Double, Int32, Int32, alpha? : Double) -> Double raise AbTestError
+
+pub fn power_proportion(Double, Double, Int32, Int32, alpha? : Double) -> Double raise AbTestError
+
+pub fn reg_gamma_p(Double, Double) -> Double raise AbTestError
+
+pub fn reg_gamma_q(Double, Double) -> Double raise AbTestError
+
+pub fn reg_incomplete_beta(Double, Double, Double) -> Double raise AbTestError
+
+pub fn sample_size_mean(Double, Double, alpha? : Double, power? : Double, ratio? : Double) -> SampleSizeResult raise AbTestError
+
+pub fn sample_size_proportion(Double, Double, alpha? : Double, power? : Double, ratio? : Double, relative? : Bool) -> SampleSizeResult raise AbTestError
+
+pub fn std_dev(Array[Double], ddof? : Int32) -> Double raise AbTestError
+
+pub fn student_t_cdf(Double, Double) -> Double raise AbTestError
+
+pub fn student_t_ppf(Double, Double) -> Double raise AbTestError
+
+pub fn two_proportion_z_test(Int32, Int32, Int32, Int32, alpha? : Double, alternative? : Alternative, pooled? : Bool) -> ProportionTestResult raise AbTestError
+
+pub fn variance(Array[Double], ddof? : Int32) -> Double raise AbTestError
+
+pub fn welch_t_test(Array[Double], Array[Double], alpha? : Double, alternative? : Alternative) -> HypothesisTestResult raise AbTestError
+
+pub fn welch_t_test_summary(Double, Double, Int32, Double, Double, Int32, alpha? : Double, alternative? : Alternative) -> HypothesisTestResult raise AbTestError
+
+pub fn wilson_interval(Int32, Int32, alpha? : Double) -> ConfidenceInterval raise AbTestError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror AbTestError {
+  InvalidInput(String)
+  InsufficientData(String)
+  ZeroVariance(String)
+  DimensionMismatch(String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Alternative {
+  TwoSided
+  Less
+  Greater
+}
+
+#derive(@debug.Debug)
+pub(all) struct BayesianAbResult {
+  posterior_alpha_a : Double
+  posterior_beta_a : Double
+  posterior_alpha_b : Double
+  posterior_beta_b : Double
+  posterior_mean_a : Double
+  posterior_mean_b : Double
+  prob_b_beats_a : Double
+  expected_loss_choosing_b : Double
+  expected_loss_choosing_a : Double
+  credible_interval_a : ConfidenceInterval
+  credible_interval_b : ConfidenceInterval
+}
+
+#derive(@debug.Debug)
+pub(all) struct ChiSquareResult {
+  statistic : Double
+  p_value : Double
+  df : Int32
+  cramers_v : Double?
+  significant : Bool
+  alpha : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ConfidenceInterval {
+  lower : Double
+  upper : Double
+  level : Double
+}
+
+#derive(@debug.Debug)
+pub(all) struct CupedAdjustment {
+  theta : Double
+  control_adjusted : Array[Double]
+  treatment_adjusted : Array[Double]
+  variance_reduction : Double
+}
+
+#derive(@debug.Debug)
+pub(all) struct CupedTestResult {
+  theta : Double
+  variance_reduction : Double
+  raw_test : HypothesisTestResult
+  adjusted_test : HypothesisTestResult
+}
+
+#derive(@debug.Debug)
+pub(all) struct HypothesisTestResult {
+  statistic : Double
+  p_value : Double
+  df : Double?
+  effect_size : Double
+  standard_error : Double
+  confidence_interval : ConfidenceInterval
+  significant : Bool
+  alpha : Double
+  alternative : Alternative
+}
+
+#derive(@debug.Debug)
+pub(all) struct MultipleTestResult {
+  adjusted_p_values : Array[Double]
+  rejected : Array[Bool]
+  alpha : Double
+}
+
+#derive(@debug.Debug)
+pub(all) struct ProportionTestResult {
+  rate_a : Double
+  rate_b : Double
+  absolute_diff : Double
+  relative_lift : Double?
+  z_statistic : Double
+  p_value : Double
+  standard_error : Double
+  confidence_interval : ConfidenceInterval
+  significant : Bool
+  alpha : Double
+  alternative : Alternative
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SampleSizeResult {
+  n_control : Int32
+  n_treatment : Int32
+  total : Int32
+  alpha : Double
+  power : Double
+}
+
+// Type aliases
+
+// Traits

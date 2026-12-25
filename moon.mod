@@ -8,7 +8,14 @@ repository = "https://github.com/Nian-PM/abtest"
 
 license = "MIT"
 
-keywords = [ "statistics", "ab-testing", "hypothesis-testing", "cuped", "bayesian", "srm" ]
+keywords = [
+  "statistics",
+  "ab-testing",
+  "hypothesis-testing",
+  "cuped",
+  "bayesian",
+  "srm",
+]
 
 preferred_target = "wasm"
 

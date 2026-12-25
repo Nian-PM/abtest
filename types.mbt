@@ -65,7 +65,7 @@ pub(all) struct ProportionTestResult {
 pub(all) struct ChiSquareResult {
   statistic : Double
   p_value : Double
-  df : Int
+  df : Int32
   cramers_v : Double?
   significant : Bool
   alpha : Double
@@ -75,9 +75,9 @@ pub(all) struct ChiSquareResult {
 /// Result structure for sample size estimation.
 #derive(Eq, Debug)
 pub(all) struct SampleSizeResult {
-  n_control : Int
-  n_treatment : Int
-  total : Int
+  n_control : Int32
+  n_treatment : Int32
+  total : Int32
   alpha : Double
   power : Double
 }

@@ -14,9 +14,9 @@ fn validate_p_values(p_values : Array[Double]) -> Unit raise AbTestError {
 
 ///|
 /// Returns indices sorted in ascending order of `values` using stable insertion sort.
-fn argsort_asc(values : Array[Double]) -> Array[Int] {
+fn argsort_asc(values : Array[Double]) -> Array[Int32] {
   let n = values.length()
-  let idx : Array[Int] = Array::make(n, 0)
+  let idx : Array[Int32] = Array::make(n, 0)
   for i = 0; i < n; i = i + 1 {
     idx[i] = i
   }
@@ -37,7 +37,7 @@ fn argsort_asc(values : Array[Double]) -> Array[Int] {
 /// Applies Bonferroni FWER correction: `p_adj[i] = min(1, m * p[i])`.
 pub fn bonferroni_adjust(
   p_values : Array[Double],
-  alpha? : Double = 0.05,
+  alpha~ : Double = 0.05,
 ) -> MultipleTestResult raise AbTestError {
   validate_alpha(alpha)
   validate_p_values(p_values)
@@ -51,7 +51,7 @@ pub fn bonferroni_adjust(
     adj[i] = clipped
     rej[i] = clipped < alpha
   }
-  MultipleTestResult::{ adjusted_p_values: adj, rejected: rej, alpha }
+  MultipleTestResult::{ adjusted_p_values: adj, rejected: rej, alpha, }
 }
 
 ///|
@@ -59,7 +59,7 @@ pub fn bonferroni_adjust(
 /// than plain Bonferroni while controlling family-wise error rate).
 pub fn holm_bonferroni_adjust(
   p_values : Array[Double],
-  alpha? : Double = 0.05,
+  alpha~ : Double = 0.05,
 ) -> MultipleTestResult raise AbTestError {
   validate_alpha(alpha)
   validate_p_values(p_values)
@@ -78,7 +78,7 @@ pub fn holm_bonferroni_adjust(
     adj[orig] = clipped
     rej[orig] = clipped < alpha
   }
-  MultipleTestResult::{ adjusted_p_values: adj, rejected: rej, alpha }
+  MultipleTestResult::{ adjusted_p_values: adj, rejected: rej, alpha, }
 }
 
 ///|
@@ -86,7 +86,7 @@ pub fn holm_bonferroni_adjust(
 /// Rate (FDR), returning monotonic adjusted q-values in the original input order.
 pub fn benjamini_hochberg_adjust(
   p_values : Array[Double],
-  alpha? : Double = 0.05,
+  alpha~ : Double = 0.05,
 ) -> MultipleTestResult raise AbTestError {
   validate_alpha(alpha)
   validate_p_values(p_values)
@@ -106,5 +106,5 @@ pub fn benjamini_hochberg_adjust(
     adj[orig] = clipped
     rej[orig] = clipped < alpha
   }
-  MultipleTestResult::{ adjusted_p_values: adj, rejected: rej, alpha }
+  MultipleTestResult::{ adjusted_p_values: adj, rejected: rej, alpha, }
 }
