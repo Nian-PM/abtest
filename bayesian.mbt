@@ -92,7 +92,7 @@ pub fn bayesian_ab_beta(
   let (lo_b, hi_b) = beta_integration_bounds(ab, bb)
   let (lo_a, hi_a) = beta_integration_bounds(aa, ba)
   // P(p_B > p_A) = \int f_B(x) * F_A(x) dx
-  let prob_b_beats_a_raw = simpson_integrate(lo_b, hi_b, 400, fn(x) {
+  let prob_b_beats_a_raw = simpson_integrate(lo_b, hi_b, 400, (x) => {
     beta_pdf(x, ab, bb) * reg_incomplete_beta(aa, ba, x)
   })
   let prob_b_beats_a = if prob_b_beats_a_raw < 0.0 {
@@ -103,14 +103,14 @@ pub fn bayesian_ab_beta(
     prob_b_beats_a_raw
   }
   // E[max(p_A - p_B, 0)] = \int f_B(x) * [mean_a * (1 - I_x(aa+1, ba)) - x * (1 - I_x(aa, ba))] dx
-  let loss_b_raw = simpson_integrate(lo_b, hi_b, 400, fn(x) {
+  let loss_b_raw = simpson_integrate(lo_b, hi_b, 400, (x) => {
     let tail_mean = mean_a * (1.0 - reg_incomplete_beta(aa + 1.0, ba, x))
     let tail_prob = 1.0 - reg_incomplete_beta(aa, ba, x)
     let inner = tail_mean - x * tail_prob
     beta_pdf(x, ab, bb) * (if inner > 0.0 { inner } else { 0.0 })
   })
   // E[max(p_B - p_A, 0)] = \int f_A(x) * [mean_b * (1 - I_x(ab+1, bb)) - x * (1 - I_x(ab, bb))] dx
-  let loss_a_raw = simpson_integrate(lo_a, hi_a, 400, fn(x) {
+  let loss_a_raw = simpson_integrate(lo_a, hi_a, 400, (x) => {
     let tail_mean = mean_b * (1.0 - reg_incomplete_beta(ab + 1.0, bb, x))
     let tail_prob = 1.0 - reg_incomplete_beta(ab, bb, x)
     let inner = tail_mean - x * tail_prob

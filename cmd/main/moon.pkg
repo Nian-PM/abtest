@@ -1,0 +1,5 @@
+import {
+  "nian_pm/abtest" @abtest,
+}
+
+pkgtype(kind: "executable")
